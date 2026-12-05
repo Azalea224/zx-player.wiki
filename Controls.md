@@ -168,9 +168,39 @@ display on a new size** (see [[Nvidia]]).
 ### Screen density
 
 How large Android draws everything: a lower number fits more on the
-screen, a higher one makes everything bigger. Changing it stops Android
-and asks for your password. It has not been confirmed on hardware that
-Android takes the value.
+screen, a higher one makes everything bigger.
+
+Since 0.4.2, with adb installed (the package
+`android-tools`) a pick takes effect at once while Android runs,
+without your password, and Android keeps it; picked while Android is
+off, it takes when Android next comes up. **Android's own** takes the
+density out again. If a density was also set the older way (below), a
+line under the control says so and **Apply** takes that one out too.
+From a terminal: `zxctl adb density 320`, `zxctl adb density 0` for
+Android's own, and `zxctl adb density` to see what Android has.
+
+Without adb, and in 0.4.1 and before, the pick waits for **Apply**,
+which stops Android and asks for your password; it holds from
+Android's next start. A density set over adb wins over one set this
+way.
+
+Neither way has been confirmed on hardware yet: both are built and
+tested against stand-ins only.
+
+### Device profile
+
+Since 0.4.2. The phone Android says it is: **The
+image's own**, or one of a few recent flagships (a Pixel 7 Pro, a
+Galaxy S23 Ultra, a OnePlus 11, a ROG Phone 7). Some games offer their
+higher graphics settings, or 90 and 120 frames a second, only on models
+they know. Only the brand, the maker and the model's name change; the
+rest of what Android says about itself stays the image's.
+
+It is applied with **Apply**, which stops Android and asks for your
+password, and holds from Android's next start. **It has not been
+confirmed on hardware that Android takes the profile, or that any game
+then offers more**. **The image's own** takes it out again, the same
+way.
 
 ### Android's navigation bar
 
@@ -184,8 +214,23 @@ its work. It takes effect at once and needs adb (the package
 - **GameMode while an app is open** (Settings, Performance): asks
   [GameMode](https://github.com/FeralInteractive/gamemode), where it is
   installed, to keep the processor at full speed while an Android app is
-  open. Off unless you turn it on. Built and tested against a stand-in,
-  not yet against the real GameMode service.
+  open. Off unless you turn it on. Since 0.4.2 it has
+  been tried against the real GameMode service: zx-player registers
+  while an app is open and leaves again. GameMode itself changes the
+  processor's settings only for users in the group `gamemode`
+  (`sudo usermod -aG gamemode $USER`, then log in again); the row in
+  Settings says so when you are not in it.
+- **Rest Android while this window isn't in use** (Settings,
+  Performance, since 0.4.2): with an app open and
+  another window in front, Android's sound is muted after a minute and
+  Android is frozen after five, so it uses no processor. Coming back to
+  the window thaws it and brings the sound back, in that order. Off
+  unless you turn it on. Nothing is frozen while an app installs, a
+  store downloads or Android starts. Muting needs adb (the package
+  `android-tools`); without it Android is only frozen, and the row says
+  so. A frozen Android plays nothing and downloads nothing: leave it
+  off for a game that should go on in the background. **It has not
+  been tried against a running Android yet.**
 - **A translation layer** for ARM-only games:
   [[ARM translation|ARM-translation]].
 - **Hardware rendering** on Nvidia cards: [[Nvidia]].
